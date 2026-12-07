@@ -85,16 +85,29 @@ public class DealsService {
 	            dealTimeMap.merge(end, -1, Integer::sum);
 			}
 		}
-		LocalTime peakStart = dealTimeMap.firstKey();
-		int hourIncrement = 1;
-		System.out.println(dealTimeMap.toString());
-		/*
-		 * while(dealTime.containsKey(peakStart.plusHours(hourIncrement++))) { LocalTime
-		 * peakEnd = dealTime }
-		 * 
-		 * return new PeakTimeResponse(dealTime.firstKey(), dealTime.);
-		 */
-		return null;
+	    int currentCount = 0;
+	    int maxCount = 0;
+	    LocalTime peakStart = null;
+	    LocalTime peakEnd = null;
+
+	    for (LocalTime time : dealTimeMap.keySet()) {
+	        currentCount += dealTimeMap.get(time);
+	        LocalTime nextTime = dealTimeMap.higherKey(time);
+	        if (nextTime == null) {
+	            break;
+	        }
+
+	        if (currentCount > maxCount) {
+	            maxCount = currentCount;
+	            peakStart = time;
+	            peakEnd = nextTime;
+	        } else if (currentCount == maxCount
+	                && maxCount > 0
+	                && time.equals(peakEnd)) {
+	            peakEnd = nextTime;
+	        }
+	    }
+	    return new PeakTimeResponse(peakStart, peakEnd);
 	}
 	
 	private LocalTime parseTime(String time) {

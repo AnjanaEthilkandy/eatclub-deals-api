@@ -1,5 +1,7 @@
 package com.anjana.eatclub.dto;
 
+import java.time.LocalTime;
+
 public record PeakTimeResponse(	
-		String peakTimeStart,
-		String peakTimeEnd) {}
+		LocalTime peakTimeStart,
+		LocalTime peakTimeEnd) {}
