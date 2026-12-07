@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: eat-club
+restaurant:
+  data:
+    api:
+      url: "https://eccdn.com.au/misc/challengedata.json"
